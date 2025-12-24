@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPG-Игра 2Д</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <div class="gameShell">
+      <canvas id="game" width="640" height="360"></canvas>
+
+      <!-- HUD -->
+      <div class="hudbar">
+        <div class="hudbar__left">
+          <div class="hudLine">
+            <strong id="uiName">Путник</strong>
+            <span class="hudSmall">Lv.<span id="uiLvl">1</span></span>
+          </div>
+          <div class="bars">
+            <div class="bar">
+              <span>HP</span>
+              <div class="bar__track"><div id="uiHpBar" class="bar__fill"></div></div>
+              <em id="uiHpText">100/100</em>
+            </div>
+            <div class="bar">
+              <span>MP</span>
+              <div class="bar__track"><div id="uiMpBar" class="bar__fill"></div></div>
+              <em id="uiMpText">30/30</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="hudbar__right">
+          <div>💰 <span id="uiGold">0</span></div>
+          <div class="hudSmall">EXP: <span id="uiExp">0</span>/<span id="uiExpNext">40</span></div>
+          <div class="hudbar__keys desktopOnly">
+            Enter — действие · I — инвентарь · K — навыки · F — экипировка · Shift — sprint (на лошади) · S — save · L — load
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile controls -->
+      <div class="touch">
+        <div class="stick" id="stick">
+          <div class="stick__base"></div>
+          <div class="stick__knob" id="knob"></div>
+        </div>
+
+        <div class="touchBtns">
+          <button id="mAction" class="tbtn">Action</button>
+          <button id="mSprint" class="tbtn">Sprint</button>
+          <button id="mInv" class="tbtn">Inv</button>
+          <button id="mEquip" class="tbtn">Equip</button>
+          <button id="mSkills" class="tbtn">Skills</button>
+        </div>
+      </div>
+
+      <!-- Panels -->
+      <div id="inv" class="panel hidden">
+        <div class="panel__box">
+          <div class="panel__top">
+            <div class="panel__title">Инвентарь</div>
+            <div class="panel__close">Esc</div>
+          </div>
+          <div id="invGrid" class="grid"></div>
+          <div id="invHint" class="hintline"></div>
+        </div>
+      </div>
+
+      <div id="equip" class="panel hidden">
+        <div class="panel__box">
+          <div class="panel__top">
+            <div class="panel__title">Экипировка</div>
+            <div class="panel__close">Esc</div>
+          </div>
+          <div id="equipBox" class="equip"></div>
+          <div class="hintline">Клик по строке экипа — снять. В инвентаре клик по экипу — надеть.</div>
+        </div>
+      </div>
+
+      <div id="skills" class="panel hidden">
+        <div class="panel__box">
+          <div class="panel__top">
+            <div class="panel__title">Навыки</div>
+            <div class="panel__close">Esc</div>
+          </div>
+          <div id="skillsBox" class="list"></div>
+          <div class="hintline">В бою: Skills → выбрать навык</div>
+        </div>
+      </div>
+
+      <div id="shop" class="panel hidden">
+        <div class="panel__box">
+          <div class="panel__top">
+            <div class="panel__title" id="shopTitle">Магазин</div>
+            <div class="panel__closeWrap">
+              <button id="shopExit" class="exitBtn">Выйти</button>
+              <div class="panel__close">Esc</div>
+            </div>
+          </div>
+          <div id="shopBox" class="list"></div>
+          <div class="hintline">Клик: купить (если хватает золота)</div>
+        </div>
+      </div>
+
+      <div id="dialog" class="dialog hidden">
+        <div class="dialog__box">
+          <div class="dialog__name" id="dialogName">NPC</div>
+          <div class="dialog__text" id="dialogText">...</div>
+          <div class="dialog__footer">Enter/Action — дальше · Esc — закрыть</div>
+        </div>
+      </div>
+
+      <div id="battle" class="battle hidden">
+        <div class="battle__box">
+          <div class="battle__top">
+            <div><strong id="bEnemyName">Враг</strong> Lv.<span id="bEnemyLvl">1</span></div>
+            <div>HP: <span id="bEnemyHp">0</span>/<span id="bEnemyHpMax">0</span></div>
+          </div>
+
+          <div id="bLog" class="battle__log"></div>
+
+          <div class="battle__actions">
+            <button id="btnAtk">Attack</button>
+            <button id="btnSkills">Skills</button>
+            <button id="btnItems">Items</button>
+            <button id="btnRun">Run</button>
+          </div>
+
+          <div id="bSub" class="battle__sub hidden"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
